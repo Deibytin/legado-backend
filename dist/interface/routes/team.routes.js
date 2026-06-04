@@ -1,0 +1,17 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const team_dto_1 = require("../../application/dto/team.dto");
+const TeamController_1 = require("../controllers/TeamController");
+const asyncHandler_1 = require("../middlewares/asyncHandler");
+const auth_middleware_1 = require("../middlewares/auth.middleware");
+const validateRequest_1 = require("../middlewares/validateRequest");
+const router = (0, express_1.Router)();
+const controller = new TeamController_1.TeamController();
+router.use(auth_middleware_1.authenticate);
+router.get("/", (0, asyncHandler_1.asyncHandler)(controller.index));
+router.get("/:id", (0, validateRequest_1.validateRequest)(team_dto_1.teamParamsSchema), (0, asyncHandler_1.asyncHandler)(controller.show));
+router.post("/", (0, auth_middleware_1.authorize)("ADMIN", "COACH"), (0, validateRequest_1.validateRequest)(team_dto_1.createTeamSchema), (0, asyncHandler_1.asyncHandler)(controller.store));
+router.put("/:id", (0, auth_middleware_1.authorize)("ADMIN", "COACH"), (0, validateRequest_1.validateRequest)(team_dto_1.updateTeamSchema), (0, asyncHandler_1.asyncHandler)(controller.update));
+router.delete("/:id", (0, auth_middleware_1.authorize)("ADMIN"), (0, validateRequest_1.validateRequest)(team_dto_1.teamParamsSchema), (0, asyncHandler_1.asyncHandler)(controller.destroy));
+exports.default = router;

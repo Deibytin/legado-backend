@@ -1,0 +1,10 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const DashboardController_1 = require("../controllers/DashboardController");
+const asyncHandler_1 = require("../middlewares/asyncHandler");
+const auth_middleware_1 = require("../middlewares/auth.middleware");
+const router = (0, express_1.Router)();
+const controller = new DashboardController_1.DashboardController();
+router.get("/", auth_middleware_1.authenticate, (0, asyncHandler_1.asyncHandler)(controller.index));
+exports.default = router;

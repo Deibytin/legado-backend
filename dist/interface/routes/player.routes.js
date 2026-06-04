@@ -1,0 +1,17 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const player_dto_1 = require("../../application/dto/player.dto");
+const PlayerController_1 = require("../controllers/PlayerController");
+const asyncHandler_1 = require("../middlewares/asyncHandler");
+const auth_middleware_1 = require("../middlewares/auth.middleware");
+const validateRequest_1 = require("../middlewares/validateRequest");
+const router = (0, express_1.Router)();
+const controller = new PlayerController_1.PlayerController();
+router.use(auth_middleware_1.authenticate);
+router.get("/", (0, validateRequest_1.validateRequest)(player_dto_1.playerQuerySchema), (0, asyncHandler_1.asyncHandler)(controller.index));
+router.get("/:id", (0, validateRequest_1.validateRequest)(player_dto_1.playerParamsSchema), (0, asyncHandler_1.asyncHandler)(controller.show));
+router.post("/", (0, auth_middleware_1.authorize)("ADMIN", "COACH"), (0, validateRequest_1.validateRequest)(player_dto_1.createPlayerSchema), (0, asyncHandler_1.asyncHandler)(controller.store));
+router.put("/:id", (0, auth_middleware_1.authorize)("ADMIN", "COACH"), (0, validateRequest_1.validateRequest)(player_dto_1.updatePlayerSchema), (0, asyncHandler_1.asyncHandler)(controller.update));
+router.delete("/:id", (0, auth_middleware_1.authorize)("ADMIN"), (0, validateRequest_1.validateRequest)(player_dto_1.playerParamsSchema), (0, asyncHandler_1.asyncHandler)(controller.destroy));
+exports.default = router;
