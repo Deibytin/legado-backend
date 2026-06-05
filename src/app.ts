@@ -7,11 +7,24 @@ import { errorHandler } from "./interface/middlewares/error.middleware";
 
 export const app = express();
 
+const allowedOrigins: (string | RegExp)[] = [
+  "http://localhost:3000",
+  "https://legado-frontend.vercel.app",
+  /^https:\/\/.*\.vercel\.app$/,
+];
+
+// Allow an extra origin to be injected via CLIENT_URL (e.g. custom domain)
+if (env.clientUrl && !allowedOrigins.includes(env.clientUrl)) {
+  allowedOrigins.push(env.clientUrl);
+}
+
 app.use(helmet());
 app.use(
   cors({
-    origin: env.clientUrl,
+    origin: allowedOrigins,
     credentials: true,
+    methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization"],
   }),
 );
 app.use(express.json());
