@@ -58,3 +58,36 @@ npm run dev
 
 - El frontend usa `NEXT_PUBLIC_API_URL` para apuntar a `http://localhost:4000/api/v1` por defecto.
 - No subas `node_modules`.
+
+## Frontend — Páginas y componentes
+
+Los siguientes archivos implementan la interfaz de gestión de equipos y jugadores (Next.js App Router + Tailwind CSS):
+
+### Páginas
+| Ruta | Archivo |
+|------|---------|
+| `/teams` | `app/teams/page.tsx` |
+| `/players` | `app/players/page.tsx` |
+
+### Servicios API
+| Servicio | Archivo |
+|----------|---------|
+| Equipos | `services/teamService.ts` |
+| Jugadores | `services/playerService.ts` |
+| Usuarios/Coaches | `services/userService.ts` |
+
+### Componentes
+| Componente | Archivo |
+|------------|---------|
+| Formulario de equipo | `components/forms/TeamForm.tsx` |
+| Formulario de jugador | `components/forms/PlayerForm.tsx` |
+| Tabla de equipos | `components/tables/TeamsTable.tsx` |
+| Tabla de jugadores | `components/tables/PlayersTable.tsx` |
+| Modal genérico | `components/ui/Modal.tsx` |
+| Notificaciones toast | `components/ui/Toast.tsx` |
+| Diálogo de confirmación | `components/ui/ConfirmDialog.tsx` |
+
+### Variables de entorno (frontend)
+```
+NEXT_PUBLIC_API_URL=https://<tu-backend>.railway.app/api/v1
+```
