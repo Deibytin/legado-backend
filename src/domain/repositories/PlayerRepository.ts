@@ -3,6 +3,8 @@ import { Player } from "../entities/Player";
 export interface CreatePlayerInput {
   name: string;
   position: string;
+  number?: number | null;
+  nationality?: string | null;
   birthDate: Date;
   teamId: string;
 }
@@ -10,6 +12,8 @@ export interface CreatePlayerInput {
 export interface UpdatePlayerInput {
   name?: string;
   position?: string;
+  number?: number | null;
+  nationality?: string | null;
   birthDate?: Date;
   teamId?: string;
 }

@@ -29,22 +29,30 @@ model User {
 model Team {
   id        String   @id @default(uuid()) @db.Uuid
   name      String
+  city      String?
+  founded   Int?
   coachId   String   @db.Uuid
   createdAt DateTime @default(now())
   coach     User     @relation("CoachTeams", fields: [coachId], references: [id], onDelete: Restrict)
   players   Player[]
 
+  @@index([name])
+  @@index([coachId])
   @@map("teams")
 }
 
 model Player {
-  id        String   @id @default(uuid()) @db.Uuid
-  name      String
-  position  String
-  birthDate DateTime
-  teamId    String   @db.Uuid
-  createdAt DateTime @default(now())
-  team      Team     @relation(fields: [teamId], references: [id], onDelete: Cascade)
+  id          String   @id @default(uuid()) @db.Uuid
+  name        String
+  position    String
+  number      Int?
+  nationality String?
+  birthDate   DateTime
+  teamId      String   @db.Uuid
+  createdAt   DateTime @default(now())
+  team        Team     @relation(fields: [teamId], references: [id], onDelete: Cascade)
 
+  @@index([teamId])
+  @@index([position])
   @@map("players")
 }

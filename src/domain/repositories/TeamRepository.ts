@@ -2,11 +2,15 @@ import { Team } from "../entities/Team";
 
 export interface CreateTeamInput {
   name: string;
+  city?: string | null;
+  founded?: number | null;
   coachId: string;
 }
 
 export interface UpdateTeamInput {
   name?: string;
+  city?: string | null;
+  founded?: number | null;
   coachId?: string;
 }
 
