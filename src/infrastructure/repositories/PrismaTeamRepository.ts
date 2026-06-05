@@ -1,6 +1,7 @@
 import { Team } from "../../domain/entities/Team";
 import {
   CreateTeamInput,
+  TeamQueryInput,
   TeamRepository,
   UpdateTeamInput,
 } from "../../domain/repositories/TeamRepository";
@@ -11,9 +12,16 @@ export class PrismaTeamRepository implements TeamRepository {
     return prisma.team.create({ data: input });
   }
 
-  async findAll(): Promise<Team[]> {
+  async findAll(input?: TeamQueryInput): Promise<Team[]> {
+    const where = {
+      ...(input?.city ? { city: { contains: input.city, mode: "insensitive" as const } } : {}),
+    };
+
     return prisma.team.findMany({
+      where,
       orderBy: { createdAt: "desc" },
+      ...(input?.limit ? { take: input.limit } : {}),
+      ...(input?.page && input?.limit ? { skip: (input.page - 1) * input.limit } : {}),
     });
   }
 

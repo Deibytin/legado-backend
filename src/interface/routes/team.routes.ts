@@ -2,6 +2,7 @@ import { Router } from "express";
 import {
   createTeamSchema,
   teamParamsSchema,
+  teamQuerySchema,
   updateTeamSchema,
 } from "../../application/dto/team.dto";
 import { TeamController } from "../controllers/TeamController";
@@ -13,7 +14,7 @@ const router = Router();
 const controller = new TeamController();
 
 router.use(authenticate);
-router.get("/", asyncHandler(controller.index));
+router.get("/", validateRequest(teamQuerySchema), asyncHandler(controller.index));
 router.get("/:id", validateRequest(teamParamsSchema), asyncHandler(controller.show));
 router.post(
   "/",

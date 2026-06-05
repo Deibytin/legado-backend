@@ -45,6 +45,8 @@ async function main() {
     create: {
       id: "11111111-1111-4111-8111-111111111111",
       name: "Legado FC",
+      city: "Madrid",
+      coach: "Coach Legado",
       coachId: coach.id,
     },
   });
@@ -55,6 +57,7 @@ async function main() {
     create: {
       id: "22222222-2222-4222-8222-222222222222",
       name: "Sofia Martinez",
+      number: 9,
       position: "Forward",
       birthDate: new Date("2004-05-15"),
       teamId: team.id,

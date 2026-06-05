@@ -6,7 +6,7 @@ import {
   ListTeamsUseCase,
   UpdateTeamUseCase,
 } from "../../application/use-cases/team/TeamUseCases";
-import { CreateTeamDTO, UpdateTeamDTO } from "../../application/dto/team.dto";
+import { CreateTeamDTO, TeamQueryDTO, UpdateTeamDTO } from "../../application/dto/team.dto";
 import { PrismaTeamRepository } from "../../infrastructure/repositories/PrismaTeamRepository";
 import { PrismaUserRepository } from "../../infrastructure/repositories/PrismaUserRepository";
 
@@ -20,8 +20,8 @@ const updateTeam = new UpdateTeamUseCase(teamRepository, userRepository);
 const deleteTeam = new DeleteTeamUseCase(teamRepository);
 
 export class TeamController {
-  async index(_req: Request, res: Response): Promise<void> {
-    const teams = await listTeams.execute();
+  async index(req: Request, res: Response): Promise<void> {
+    const teams = await listTeams.execute(req.query as unknown as TeamQueryDTO);
     res.status(200).json({ data: teams });
   }
 
