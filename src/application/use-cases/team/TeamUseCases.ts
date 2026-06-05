@@ -4,6 +4,15 @@ import { UserRepository } from "../../../domain/repositories/UserRepository";
 import { CreateTeamDTO, UpdateTeamDTO } from "../../dto/team.dto";
 import { AppError } from "../../errors/AppError";
 
+function assertValidCoach(
+  coach: { role: string } | null,
+  errorMessage = "Coach must exist and have COACH or ADMIN role",
+): void {
+  if (!coach || (coach.role !== "COACH" && coach.role !== "ADMIN")) {
+    throw new AppError(errorMessage, 422);
+  }
+}
+
 export class ListTeamsUseCase {
   constructor(private readonly teams: TeamRepository) {}
 
@@ -34,10 +43,7 @@ export class CreateTeamUseCase {
 
   async execute(input: CreateTeamDTO): Promise<Team> {
     const coach = await this.users.findById(input.coachId);
-
-    if (!coach || (coach.role !== "COACH" && coach.role !== "ADMIN")) {
-      throw new AppError("Coach must exist and have COACH or ADMIN role", 400);
-    }
+    assertValidCoach(coach);
 
     return this.teams.create(input);
   }
@@ -58,10 +64,7 @@ export class UpdateTeamUseCase {
 
     if (input.coachId) {
       const coach = await this.users.findById(input.coachId);
-
-      if (!coach || (coach.role !== "COACH" && coach.role !== "ADMIN")) {
-        throw new AppError("Coach must exist and have COACH or ADMIN role", 400);
-      }
+      assertValidCoach(coach);
     }
 
     return this.teams.update(id, input);
