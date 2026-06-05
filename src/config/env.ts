@@ -1,5 +1,8 @@
 import dotenv from "dotenv";
 
+// Load .env.local for local development. Variables already set in the environment
+// (e.g. injected by Railway) are never overridden because dotenv skips existing keys.
+dotenv.config({ path: ".env.local" });
 dotenv.config();
 
 const required = (key: string): string => {
