@@ -15,13 +15,20 @@ export class PrismaPlayerRepository implements PlayerRepository {
 
   async findAll(input: PaginatedPlayersInput): Promise<PaginatedPlayersResult> {
     const skip = (input.page - 1) * input.limit;
+
+    const where = {
+      ...(input.teamId ? { teamId: input.teamId } : {}),
+      ...(input.position ? { position: input.position } : {}),
+    };
+
     const [data, total] = await Promise.all([
       prisma.player.findMany({
+        where,
         skip,
         take: input.limit,
         orderBy: { createdAt: "desc" },
       }),
-      prisma.player.count(),
+      prisma.player.count({ where }),
     ]);
 
     return {
@@ -44,6 +51,10 @@ export class PrismaPlayerRepository implements PlayerRepository {
 
   async findById(id: string): Promise<Player | null> {
     return prisma.player.findUnique({ where: { id } });
+  }
+
+  async findByTeamAndNumber(teamId: string, number: number): Promise<Player | null> {
+    return prisma.player.findFirst({ where: { teamId, number } });
   }
 
   async update(id: string, input: UpdatePlayerInput): Promise<Player> {

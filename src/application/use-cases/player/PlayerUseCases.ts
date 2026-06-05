@@ -30,7 +30,7 @@ export class GetPlayerUseCase {
     const player = await this.players.findById(id);
 
     if (!player) {
-      throw new AppError("Player not found", 404);
+      throw new AppError(`Player with id "${id}" not found`, 404);
     }
 
     return player;
@@ -47,7 +47,16 @@ export class CreatePlayerUseCase {
     const team = await this.teams.findById(input.teamId);
 
     if (!team) {
-      throw new AppError("Team not found", 400);
+      throw new AppError(`Team with id "${input.teamId}" not found`, 400);
+    }
+
+    const numberTaken = await this.players.findByTeamAndNumber(input.teamId, input.number);
+
+    if (numberTaken) {
+      throw new AppError(
+        `Jersey number ${input.number} is already taken in team "${team.name}"`,
+        409,
+      );
     }
 
     return this.players.create(input);
@@ -64,14 +73,28 @@ export class UpdatePlayerUseCase {
     const player = await this.players.findById(id);
 
     if (!player) {
-      throw new AppError("Player not found", 404);
+      throw new AppError(`Player with id "${id}" not found`, 404);
     }
+
+    const targetTeamId = input.teamId ?? player.teamId;
 
     if (input.teamId) {
       const team = await this.teams.findById(input.teamId);
 
       if (!team) {
-        throw new AppError("Team not found", 400);
+        throw new AppError(`Team with id "${input.teamId}" not found`, 400);
+      }
+    }
+
+    if (input.number !== undefined) {
+      const numberTaken = await this.players.findByTeamAndNumber(targetTeamId, input.number);
+
+      if (numberTaken && numberTaken.id !== id) {
+        const team = await this.teams.findById(targetTeamId);
+        throw new AppError(
+          `Jersey number ${input.number} is already taken in team "${team?.name ?? targetTeamId}"`,
+          409,
+        );
       }
     }
 
@@ -86,7 +109,7 @@ export class DeletePlayerUseCase {
     const player = await this.players.findById(id);
 
     if (!player) {
-      throw new AppError("Player not found", 404);
+      throw new AppError(`Player with id "${id}" not found`, 404);
     }
 
     await this.players.delete(id);
